@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <title>Statement And Argument (Type II)</title>
+    <link rel="icon" type="image/x-icon" href="./assets/Logo_last.png" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url("assets/Backgrounds.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            object-fit: cover;
+            min-height: 100vh;
+        }
+
+        #heading {
+            text-align: center;
+            background-color: whitesmoke;
+            padding: 5px 20px;
+            margin: 10px auto;
+            color: black;
+            font-size: 2em;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: fit-content;
+            border-radius: 10px;
+        }
+
+        .activity {
+            margin: 15px auto;
+            padding: 0 2%;
+            display: flex;
+            gap: 2%;
+            align-items: flex-start;
+        }
+
+        /* Question Buttons Sidebar - 6% */
+        .sidebar {
+            width: 100px;
+            height: fit-content;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .questionButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        
+       .qBtn {
+            padding: 12% 9%;
+            border: none;
+            border-radius: 10px;
+            background-color: #f5f5f5; /* Grayish white background */
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 85%;
+            text-align: center;
+            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8); /* Dark shadow bottom right */
+            position: relative;
+        }
+
+        .qBtn:hover {
+            background-color: #e8e8e8;
+            transform: translateY(-1px);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .qBtn.active {
+            background-color: #f5f5f5;
+            box-shadow: none; /* Remove shadow when active */
+            border: 3px solid #000; /* Dark black outline */
+            transform: translateY(2px); /* Pressed effect */
+        }
+
+        .qBtn:active {
+            box-shadow: none;
+            border: 3px solid #000;
+            transform: translateY(2px);
+        }
+
+        /* Story Section - 45% */
+        .storySection {
+            flex: 0 0 48%;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-height: 70vh;
+            min-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .storyContent {
+            font-size: 1.4em;
+            /* line-height: 1.8; */
+            color: #333;
+        }
+
+        .storyContent p {
+            margin-bottom: 15px;
+        }
+
+        .storyContent strong {
+            color: #667eea;
+        }
+
+        /* Question Section - 45% */
+        .questionSection {
+            flex: 0 0 42%;
+            display: flex;
+            flex-direction: column;
+           
+        }
+
+        .questionContainer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+             max-height: 70vh;
+            min-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .questionText {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .optionGrid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .optionBtn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3em;
+            text-align: center;
+            position: relative;
+        }
+
+        .optionBtn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .optionBtn.correct {
+            background: #d4edda;
+            border-color: #4CAF50;
+            color: #155724;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .optionBtn.incorrect {
+            background: #f8d7da;
+            border-color: #f44336;
+            color: #721c24;
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .feedbackSection {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .feedbackText {
+            font-size: 1.2em;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .nextBtn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nextBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .finalScreen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 20px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* Scrollbar styling */
+        .storySection::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .storySection::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        /* Question Container Scrollbar styling */
+        .questionContainer::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .questionContainer::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        /* Final full screen mode */
+.fullscreen-final .sidebar,
+.fullscreen-final .storySection {
+    display: none !important;
+}
+
+.fullscreen-final .questionSection {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+.fullscreen-final .questionContainer {
+    max-height: none;
+    height: 70vh;
+}
+
+
+        /* Responsive design */
+        
+    </style>
+</head>
+
+<body>
+    <div class="header" style="
+      width: auto;
+      box-shadow: 5px 5px 10px rgb(0, 0, 0);
+      padding-bottom: 10px;
+      background-color: white;
+    ">
+        <img src="./assets/Logo.png" width="5%" style="float: left; margin-top: 25px; text-align: left"
+            class="img-responsive" />
+        <span>
+            <img src="./assets/header.png" width="30%" height="" class="img-responsive" style="text-align: left" />
+        </span>
+    </div>
+    <audio id="correctSound" src="assets/points.mp3" preload="auto"></audio>
+<audio id="wrongSound" src="assets/fail.mp3" preload="auto"></audio>
+    <div>
+        <p id="heading">Statement And Argument (Type II)</p>
+    </div>
+
+    <div class="activity">
+        <!-- Left Sidebar - Question Buttons (6%) -->
+        <div class="sidebar">
+            <div class="questionButtons" id="questionButtons"></div>
+        </div>
+
+        <!-- Middle - Story Section (45%) -->
+        <div class="storySection">
+            <div class="storyContent" id="storyContent"></div>
+        </div>
+
+        <!-- Right - Question Section (45%) -->
+        <div class="questionSection">
+            <div class="questionContainer">
+                <div id="questionContent" class="questionContent"></div>
+
+                <div class="finalScreen" id="finalScreen" style="display:none;">
+                    <div>
+                        <h2>🎉 Well Done!</h2>
+                        <p>You've completed all questions!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        let selectedAnswer = null;
+        let data = [
+  {
+    "questionNo": "Q1",
+    "question": "<b>Statement:</b><br>Should all undergraduate students, regardless of their academic background, be allowed to enroll in any postgraduate program of their choice in universities across the world?<br><br><b>Sophie’s Argument:</b><br>Yes. Students are the best judges of their own abilities, and there should be no restrictions on joining postgraduate programs.<br><br><b>Liam’s Argument:</b><br>No. Students must study relevant subjects at the undergraduate level to be eligible for postgraduate programs, and they must meet such academic requirements.<br><br><b>Noah’s Argument:</b><br>No. There are not enough universities and institutions globally to accommodate all graduates seeking postgraduate education in the disciplines of their choice.",
+    "options": [
+      "None is strong",
+      "Only Liam’s argument is strong",
+      "All arguments are strong",
+      "Only Sophie’s and Noah’s arguments are strong",
+      "None of these"
+    ],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q2",
+    "question": "<b>Statement:</b><br>Should income generated from agricultural activities be taxed globally?<br><br><b>Olivia’s Argument:</b><br>No. Farmers already suffer due to natural disasters, unstable yields, and low procurement prices; taxing them would worsen their condition.<br><br><b>Ethan’s Argument:</b><br>Yes. A large portion of the world’s population depends on agriculture, so taxing agricultural income would significantly increase government revenue.<br><br><b>Mia’s Argument:</b><br>Yes. Many large-scale farm owners earn more than industrial workers and should be taxed to reduce income inequality.",
+    "options": [
+      "Only Olivia’s argument is strong",
+      "Only Olivia’s and Ethan’s arguments are strong",
+      "Only Ethan’s and Mia’s arguments are strong",
+      "All arguments are strong",
+      "None of these"
+    ],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q3",
+    "question": "<b>Statement:</b><br>Should governments worldwide adopt complete computerization across all sectors?<br><br><b>Daniel’s Argument:</b><br>Yes. Computerization improves efficiency, speed, and accuracy in work processes.<br><br><b>Ava’s Argument:</b><br>No. It would be unfair to underutilized human resources currently available in many economies.<br><br><b>Lucas’s Argument:</b><br>No. Computerization requires heavy financial investment and may not be affordable for all countries.<br><br><b>Emma’s Argument:</b><br>Yes. Advanced nations are rapidly adopting technology, and falling behind would harm global competitiveness.",
+    "options": [
+      "Only Daniel’s argument is strong",
+      "Only Daniel’s and Ava’s arguments are strong",
+      "Only Daniel’s and Lucas’s arguments are strong",
+      "Only Daniel’s, Lucas’s, and Emma’s arguments are strong",
+      "All arguments are strong"
+    ],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q4",
+    "question": "<b>Statement:</b><br>Should compulsory military training be introduced for all college students worldwide?<br><br><b>Ryan’s Argument:</b><br>Yes. This is the best way to build a strong and powerful nation.<br><br><b>Sophia’s Argument:</b><br>No. Compulsion often creates bitterness rather than discipline.<br><br><b>James’s Argument:</b><br>Yes. Military training is essential to instill discipline among young people.<br><br><b>Isabella’s Argument:</b><br>No. It violates an individual’s fundamental right to choose their own career path.",
+    "options": [
+      "Only Ryan’s and James’s arguments are strong",
+      "Only Ryan’s and Isabella’s arguments are strong",
+      "Only Sophia’s and Isabella’s arguments are strong",
+      "Only Ryan’s, James’s, and Isabella’s arguments are strong",
+      "All arguments are strong"
+    ],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q5",
+    "question": "<b>Statement:</b><br>Should job reservations be extended to the private sector across countries that already have them in public employment?<br><br><b>Michael’s Argument:</b><br>Yes. This would create better opportunities for economically weaker sections and reduce inequality.<br><br><b>Ella’s Argument:</b><br>No. Private organizations do not receive government funding and should not be forced to follow such policies.<br><br><b>William’s Argument:</b><br>No. No other country follows such a system.",
+    "options": [
+      "Only Michael’s argument is strong",
+      "Only Michael’s and Ella’s arguments are strong",
+      "Only Ella’s and William’s arguments are strong",
+      "All arguments are strong",
+      "None is strong"
+    ],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q6",
+    "question": "<b>Statement:</b><br>Should students at the end of primary school be required to appear for a standardized board-level examination?<br><br><b>Sophie’s Argument:</b><br>Yes. This will encourage students to study seriously and build a strong learning base early.<br><br><b>Liam’s Argument:</b><br>No. Such exams put too much pressure on young children and may reduce their interest in learning.<br><br><b>Nicole’s Argument:</b><br>Yes. In a competitive world, students should get used to structured assessments early.<br><br><b>Oliver’s Argument:</b><br>No. It creates unnecessary stress and leaves little time for creativity and play.",
+    "options": [
+      "All arguments are strong",
+      "Only Sophie’s, Liam’s and Oliver’s arguments are strong",
+      "Only Liam’s, Nicole’s and Oliver’s arguments are strong",
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "Only Sophie’s and Oliver’s arguments are strong"
+    ],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q7",
+    "question": "<b>Statement:</b><br>Some banks charge fees for cash transactions beyond a monthly limit. Is this justified?<br><br><b>Sophie’s Argument:</b><br>Yes. This will encourage people to use digital payments.<br><br><b>Liam’s Argument:</b><br>No. Poor people may face problems in daily expenses.<br><br><b>Nicole’s Argument:</b><br>Yes. It helps reduce illegal cash usage.<br><br><b>Oliver’s Argument:</b><br>No. People will simply switch to other banks.",
+    "options": [
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "All arguments are strong",
+      "Only Sophie’s and Liam’s arguments are strong",
+      "Only Liam’s and Oliver’s arguments are strong",
+      "None of the arguments are strong"
+    ],
+    "correct": 0
+  },
+  {
+    "questionNo": "Q8",
+    "question": "<b>Statement:</b><br>Should there be a complete ban on professionals seeking employment abroad after completing education?<br><br><b>Emma’s Argument:</b><br>Yes. This is necessary to sustain technological and economic development within the country.<br><br><b>Henry’s Argument:</b><br>No. Citizens working abroad send large amounts of foreign exchange back home.<br><br><b>Grace’s Argument:</b><br>No. Overseas work helps professionals gain practical knowledge that benefits the home economy later.",
+    "options": [
+      "None is strong",
+      "All arguments are strong",
+      "Only Emma’s and Henry’s arguments are strong",
+      "Only Grace’s argument is strong",
+      "Only Henry’s and Grace’s arguments are strong"
+    ],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q9",
+    "question": "<b>Statement:</b><br>Should education be compulsory for all children up to the age of 14?<br><br><b>Sophie’s Argument:</b><br>Yes. It helps prevent child labor.<br><br><b>Liam’s Argument:</b><br>Yes. This is an effective way to make the entire population educated.<br><br><b>Nicole’s Argument:</b><br>No. Infrastructure is not sufficient.<br><br><b>Oliver’s Argument:</b><br>Yes. It improves living standards.",
+    "options": [
+      "All arguments are strong",
+      "Only Sophie’s, Liam’s and Nicole’s arguments are strong",
+      "Only Liam’s and Nicole’s arguments are strong",
+      "Only Liam’s argument is strong",
+      "Only Nicole’s and Oliver’s arguments are strong"
+    ],
+    "correct": 3
+  },
+  {
+    "questionNo": "Q10",
+    "question": "<b>Statement:</b><br>Should trade unions be completely banned?<br><br><b>Sophie’s Argument:</b><br>Yes. Workers will focus more on productivity.<br><br><b>Liam’s Argument:</b><br>No. Workers need unions to raise issues collectively.<br><br><b>Nicole’s Argument:</b><br>Yes. Unions disrupt management.<br><br><b>Oliver’s Argument:</b><br>No. Advanced countries allow unions.",
+    "options": [
+      "Only Sophie’s argument is strong",
+      "Only Liam’s argument is strong",
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "Sophie’s, Liam’s and Nicole’s arguments are strong",
+      "None of the arguments are strong"
+    ],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q11",
+    "question": "<b>Statement:</b><br>Should school teachers be banned from giving private tuition?<br><br><b>Sophie’s Argument:</b><br>No. Weak students will suffer.<br><br><b>Liam’s Argument:</b><br>Yes. School teaching quality will improve.<br><br><b>Nicole’s Argument:</b><br>Yes. Teachers are already paid enough.",
+    "options": [
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "Sophie’s, Liam’s and Nicole’s arguments are strong",
+      "Only Sophie’s argument is strong",
+      "Only Nicole’s argument is strong",
+      "None of the arguments are strong"
+    ],
+    "correct": 2
+  },
+  {
+    "questionNo": "Q12",
+    "question": "<b>Statement:</b><br>Should helmet rules be strictly enforced for both riders and passengers?<br><br><b>Sophie’s Argument:</b><br>Yes. Laws must be followed.<br><br><b>Liam’s Argument:</b><br>No. Safety should be a personal choice.<br><br><b>Nicole’s Argument:</b><br>Yes. Helmets protect the head.",
+    "options": [
+      "No argument is strong",
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "Only Sophie’s and Liam’s arguments are strong",
+      "Only Liam’s argument is strong",
+      "All arguments are strong"
+    ],
+    "correct": 1
+  },
+  {
+    "questionNo": "Q13",
+    "question": "<b>Statement:</b><br>Should coal-powered trains be replaced with electric trains?<br><br><b>Sophie’s Argument:</b><br>Yes. Coal causes pollution.<br><br><b>Liam’s Argument:</b><br>Yes. Electric trains are efficient.<br><br><b>Nicole’s Argument:</b><br>No. Electricity supply may be insufficient.",
+    "options": [
+      "All arguments are strong",
+      "Only Sophie’s and Liam’s arguments are strong",
+      "Only Liam’s argument is strong",
+      "Only Sophie’s and Nicole’s arguments are strong",
+      "No argument is strong"
+    ],
+    "correct": 1
+  }
+]
+
+        window.onload = () => {
+            renderButtons();
+            renderStory();
+            renderQuestion();
+        };
+
+        function renderButtons() {
+            const container = document.getElementById('questionButtons');
+            container.innerHTML = '';
+            data.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = item.questionNo;
+                btn.className = 'qBtn' + (index === currentIndex ? ' active' : '');
+                btn.onclick = () => {
+                    currentIndex = index;
+                    selectedAnswer = null;
+                    renderStory();
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStory() {
+    const storyContent = document.getElementById('storyContent');
+    const q = data[currentIndex];
+
+    // Display QUESTION instead of story
+    storyContent.innerHTML = `
+        
+        <p style="font-size:1.5rem;  text-align:left;">
+            ${q.question}
+        </p>
+    `;
+}
+
+
+
+        function renderQuestion() {
+            const questionContent = document.getElementById('questionContent');
+            const finalScreen = document.getElementById('finalScreen');
+
+            if (currentIndex >= data.length) {
+    questionContent.style.display = 'none';
+    finalScreen.style.display = 'flex';
+
+    // Enable full screen final view
+    document.querySelector('.activity').classList.add('fullscreen-final');
+
+    return;
+}
+
+
+            const q = data[currentIndex];
+            let html = '';
+
+            
+            html += `<div class="optionGrid">`;
+            
+            q.options.forEach((opt, idx) => {
+                html += `<button class="optionBtn" onclick="handleOptionClick(${idx})">${opt}</button>`;
+            });
+
+            html += `</div>`;
+            html += `<div class="feedbackSection">
+                        <p class="feedbackText" id="feedbackText"></p>
+                        <button class="nextBtn" id="nextBtn" style="display:none;" onclick="handleNext()">Next</button>
+                     </div>`;
+
+            questionContent.innerHTML = html;
+            questionContent.style.display = 'block';
+            finalScreen.style.display = 'none';
+            renderButtons();
+        }
+
+        function handleOptionClick(index) {
+    if (selectedAnswer !== null) return;
+
+    selectedAnswer = index;
+    const q = data[currentIndex];
+    const feedback = document.getElementById('feedbackText');
+    const nextBtn = document.getElementById('nextBtn');
+    const optionBtns = document.querySelectorAll('.optionBtn');
+
+    const correctSound = document.getElementById('correctSound');
+    const wrongSound = document.getElementById('wrongSound');
+
+    optionBtns.forEach(btn => btn.style.pointerEvents = 'none');
+
+    if (index === q.correct) {
+        // ✅ Correct answer
+        correctSound.currentTime = 0;
+        correctSound.play();
+
+        optionBtns[index].classList.add('correct');
+        feedback.innerHTML = `<span class='emoji'>✅</span> Correct! Great job!`;
+        feedback.style.color = '#4CAF50';
+
+        nextBtn.innerText = currentIndex + 1 < data.length ? 'Next' : 'Finish';
+        nextBtn.style.display = 'block';
+    } else {
+        // ❌ Wrong answer
+        wrongSound.currentTime = 0;
+        wrongSound.play();
+
+        optionBtns[index].classList.add('incorrect');
+        feedback.innerHTML = `<span class='emoji'>❌</span> Try again!`;
+        feedback.style.color = '#f44336';
+
+        optionBtns.forEach((btn, idx) => {
+            if (idx !== index) btn.style.pointerEvents = 'auto';
+        });
+
+        selectedAnswer = null;
+    }
+}
+
+        function handleNext() {
+            if (currentIndex + 1 < data.length) {
+                currentIndex++;
+                selectedAnswer = null;
+                renderStory();
+                renderQuestion();
+            } else {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+    </script>
+</body>
+
+</html>
